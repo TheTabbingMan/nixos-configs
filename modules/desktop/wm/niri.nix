@@ -483,6 +483,11 @@
            }
 
            window-rule {
+               match title=r#"(?i)ulauncher"#
+               draw-border-with-background true
+           }
+
+           window-rule {
                match app-id="com.mitchellh.ghostty"
                background-effect {
                    blur true
