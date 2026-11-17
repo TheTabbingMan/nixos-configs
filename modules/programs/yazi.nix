@@ -19,20 +19,6 @@
       };
       shellWrapperName = "y";
       plugins = let
-        what-size-yazi = pkgs.stdenv.mkDerivation {
-          name = "what-size.yazi";
-          src = pkgs.fetchFromGitHub {
-            owner = "pirafrank";
-            repo = "what-size.yazi";
-            rev = "179ebf69c9c3ade40cacc0f25e9557a43427c6ca";
-            sha256 = "sha256-7q/45TopqbojNRvYDmP9+hgSGPmiyLHBcV051qpOB2Y=";
-          };
-          installPhase = ''
-            runHook preInstall
-            cp -r . $out
-            runHook postInstall
-          '';
-        };
         recycle-bin-yazi = pkgs.stdenv.mkDerivation {
           name = "recycle-bin.yazi";
           src = pkgs.fetchFromGitHub {
@@ -48,7 +34,6 @@
           '';
         };
       in {
-        what-size = what-size-yazi;
         recycle-bin = recycle-bin-yazi;
         compress = pkgs.yaziPlugins.compress;
         chmod = pkgs.yaziPlugins.chmod;
@@ -101,11 +86,6 @@
             on = ["c" "a" "u"];
             run = "plugin compress -phl";
             desc = "Archive selected files (password+header+level)";
-          }
-          {
-            on = [">" "s"];
-            run = "plugin what-size";
-            desc = "Calc size of selection or cwd";
           }
           {
             on = ["c" "m"];
