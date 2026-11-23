@@ -442,6 +442,11 @@
                open-maximized true
            }
 
+           window-rule {
+               match app-id="steam_app_2161700"
+               open-fullscreen true
+           }
+
            // Open the Firefox picture-in-picture player as floating by default.
            window-rule {
                // This app-id regular expression will work for both:
