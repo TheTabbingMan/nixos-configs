@@ -27,6 +27,10 @@
       capSysAdmin = true; # only needed for Wayland -- omit this when using with Xorg
       openFirewall = true;
     };
+    services.udev.extraRules = ''
+      ACTION=="add|change", KERNEL=="event[0-9]*", ATTRS{name}=="Sony Interactive Entertainment DualSense Wireless Controller Touchpad", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+      ACTION=="add|change", KERNEL=="event[0-9]*", ATTRS{name}=="DualSense Wireless Controller Touchpad", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+    '';
   };
   flake.homeModules.gaming = {pkgs, ...}: {
     home.packages = with pkgs; [
