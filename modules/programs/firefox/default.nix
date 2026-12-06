@@ -376,48 +376,6 @@
               icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
               definedAliases = ["@hmo"];
             };
-            brave-search = {
-              name = "Brave Search";
-              urls = [
-                {
-                  template = "https://search.brave.com/search";
-                  params = [
-                    {
-                      name = "q";
-                      value = "{searchTerms}";
-                    }
-                  ];
-                }
-                {
-                  template = "https://search.brave.com/api/suggest";
-                  params = [
-                    {
-                      name = "q";
-                      value = "{searchTerms}";
-                    }
-                  ];
-                  type = "application/x-suggestions+json";
-                }
-              ];
-              icon = "${pkgs.gruvbox-material-gtk-theme}/share/icons/Gruvbox-Material-Dark/64x64/apps/brave.svg";
-              definedAliases = ["@brave"];
-            };
-            brave-ai = {
-              name = "Brave AI";
-              urls = [
-                {
-                  template = "https://search.brave.com/ask";
-                  params = [
-                    {
-                      name = "q";
-                      value = "{searchTerms}";
-                    }
-                  ];
-                }
-              ];
-              icon = "${pkgs.gruvbox-material-gtk-theme}/share/icons/Gruvbox-Material-Dark/64x64/apps/brave.svg";
-              definedAliases = ["@bai"];
-            };
             "policy-Startpage".metaData.alias = "@sp";
             bing.metaData.hidden = true;
             google.metaData.hidden = true;
