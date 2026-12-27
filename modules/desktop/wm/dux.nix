@@ -19,8 +19,8 @@
       inputs.dux.nixosModules.dank-material-shell
     ];
     systemd.user.services.niri-flake-polkit.enable = false;
-    programs.dsearch.enable = true;
-    programs.dms-shell = {
+    programs.dux-search.enable = true;
+    programs.dux-shell = {
       enable = true;
       package = inputs.dux.packages.${pkgs.stdenv.hostPlatform.system}.default;
       systemd.target = finalTarget;

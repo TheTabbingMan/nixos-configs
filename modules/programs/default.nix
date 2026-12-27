@@ -33,7 +33,7 @@
       meld
       kdiff3
       fsearch
-      libreoffice-fresh
+      libreoffice
       anki
       remmina
       chatterino2
