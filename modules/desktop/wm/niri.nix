@@ -821,7 +821,7 @@
                // Mod+Shift+Space { switch-layout "prev"; }
 
                Print { screenshot; }
-               Alt+a { screenshot; }
+               Alt+a { screenshot; } // ctrl + c to copy to clipboard without saving
                Ctrl+Print { screenshot-screen; }
                Alt+Print { screenshot-window; }
                Mod+Alt+Print { screenshot-window; }
