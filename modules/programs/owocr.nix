@@ -1,13 +1,18 @@
 {...}: {
   flake.homeModules.programs = {pkgs, ...}: let
-    fixedOwocr = pkgs.owocr.overrideAttrs (oldAttrs: {
+    owocrWithTk = pkgs.owocr.overridePythonAttrs (old: {
+      dependencies =
+        (old.dependencies or [])
+        ++ [pkgs.python314Packages.tkinter];
+    });
+
+    fixedOwocr = owocrWithTk.overrideAttrs (old: {
       buildInputs =
-        (oldAttrs.buildInputs or [])
-        ++ [
-          pkgs.gst_all_1.gstreamer
-        ];
+        (old.buildInputs or [])
+        ++ [pkgs.gst_all_1.gstreamer];
+
       nativeBuildInputs =
-        (oldAttrs.nativeBuildInputs or [])
+        (old.nativeBuildInputs or [])
         ++ [
           pkgs.gobject-introspection
           pkgs.wrapGAppsHook3
