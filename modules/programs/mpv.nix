@@ -11,12 +11,8 @@
     #   vsrife
     #   ps.tensorrt
     # ]);
-    vapoursynth-py313 = pkgs.vapoursynth.override {
-      python3 = pkgs.python313; # torch_tensorrt doesn't seem to support python 3.14 yet
-    };
     mpv-with-vs = pkgs.mpv.override {
       mpv-unwrapped = pkgs.mpv-unwrapped.override {
-        vapoursynth = vapoursynth-py313;
         vapoursynthSupport = true;
       };
       extraMakeWrapperArgs = [
@@ -24,13 +20,13 @@
         "PYTHONPATH"
         ":"
         # "${vsrifePythonEnv}/${pkgs.python3.sitePackages}"
-        "/home/jonah/persist/vsrife/venv_vsrife/lib/python3.13/site-packages" # NOTE: This is made imperatively
+        "/home/jonah/persist/vsrife/venv_vsrife/lib/python3.14/site-packages" # NOTE: This is made imperatively
 
         # NOTE: This is only required when using imperitive venv
         "--prefix"
         "LD_LIBRARY_PATH"
         ":"
-        "/run/opengl-driver/lib:/run/opengl-driver-32/lib"
+        "${pkgs.vapoursynth}/lib:/run/opengl-driver/lib:/run/opengl-driver-32/lib"
       ];
     };
 
