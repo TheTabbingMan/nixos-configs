@@ -259,6 +259,7 @@
 
         "RIGHT" = "seek 5";
         "LEFT" = "seek -5";
+        "MBTN_LEFT" = "cycle pause";
       };
     };
     xdg.configFile = let
